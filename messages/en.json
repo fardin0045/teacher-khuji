@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "title": "Teacher Khuji | Find the Right Tutor",
+    "description": "A simple, trusted way for families and learners in Tangail to discover suitable tutors."
+  },
+  "nav": {
+    "home": "Home",
+    "findTutors": "Find tutors",
+    "postTuition": "Post a tuition",
+    "howItWorks": "How it works",
+    "about": "About us",
+    "login": "Log in",
+    "register": "Register",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "বাংলায় দেখুন",
+    "homeAria": "Teacher Khuji home page",
+    "skipToContent": "Skip to content",
+    "mainNavigation": "Main navigation",
+    "mobileNavigation": "Mobile navigation"
+  },
+  "hero": {
+    "eyebrow": "For families and learners in Tangail",
+    "titleStart": "Find the",
+    "titleHighlight": "right tutor",
+    "titleEnd": "for your needs",
+    "description": "Discover a suitable tutor in your area for school, college and admission preparation—simply, transparently and with confidence.",
+    "findButton": "Find a tutor",
+    "postButton": "Post a tuition",
+    "imageAlt": "A tutor helping a student with schoolwork",
+    "imageBadgeTitle": "Learning with",
+    "imageBadgeText": "the right guidance",
+    "trustVerified": "Credential checks",
+    "trustSafe": "Clear information",
+    "trustSupport": "Helpful support"
+  },
+  "search": {
+    "title": "Find a tutor who fits your needs",
+    "locationTag": "Tangail",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "Choose a subject",
+    "classLabel": "Class",
+    "classPlaceholder": "Choose a class",
+    "areaLabel": "Area",
+    "areaPlaceholder": "Choose an area",
+    "searchButton": "Search tutors",
+    "searchNote": "Search results will show published tutor profiles when they become available.",
+    "subjects": {
+      "math": "Mathematics",
+      "physics": "Physics",
+      "chemistry": "Chemistry",
+      "biology": "Biology",
+      "english": "English",
+      "bangla": "Bangla",
+      "ict": "ICT",
+      "accounting": "Accounting"
+    },
+    "classes": {
+      "primary": "Primary (1–5)",
+      "junior": "Junior (6–8)",
+      "secondary": "SSC (9–10)",
+      "higherSecondary": "HSC (11–12)",
+      "admission": "Admission preparation"
+    },
+    "areas": {
+      "santosh": "Santosh",
+      "kagmari": "Kagmari",
+      "sabalia": "Sabalia",
+      "biswasBetka": "Biswas Betka",
+      "akurTakur": "Akur Takur Para",
+      "victoriaRoad": "Victoria Road"
+    },
+    "subtitle": "Choose any combination. You can leave a field blank."
+  },
+  "subjects": {
+    "eyebrow": "Choose what you need help with",
+    "title": "Popular subjects",
+    "description": "Choose a subject to get started with your tutor search.",
+    "viewAll": "View all subjects",
+    "math": "Mathematics",
+    "physics": "Physics",
+    "chemistry": "Chemistry",
+    "biology": "Biology",
+    "english": "English",
+    "bangla": "Bangla",
+    "ict": "ICT",
+    "admission": "Admission prep"
+  },
+  "how": {
+    "eyebrow": "Just three simple steps",
+    "title": "How to find a tutor",
+    "description": "No complicated process. Share what you need, review suitable tutors and start a conversation.",
+    "stepOneTitle": "Tell us what you need",
+    "stepOneText": "Share a few details about the class, subject, area and preferred schedule.",
+    "stepTwoTitle": "Choose a tutor",
+    "stepTwoText": "Review the tutor's introduction, qualifications and teaching approach.",
+    "stepThreeTitle": "Connect and get started",
+    "stepThreeText": "Arrange a trial lesson and begin when both sides are comfortable."
+  },
+  "benefits": {
+    "eyebrow": "Why Teacher Khuji",
+    "title": "A more confident way to find a tutor",
+    "description": "We want to make tutor discovery clear, respectful and straightforward for families and educators.",
+    "verifiedTitle": "Clear identity and qualification checks",
+    "verifiedText": "Verification status will be clearly shown on profiles to help families make informed choices.",
+    "videoTitle": "See the teaching approach first",
+    "videoText": "Get a feel for a tutor's style through their introduction and teaching demonstration.",
+    "localTitle": "Tutors in your area",
+    "localText": "Discover tutors based on neighbourhoods across Tangail.",
+    "supportTitle": "Support and complaint handling",
+    "supportText": "A dedicated way to ask for help or report a concern when needed."
+  },
+  "cta": {
+    "eyebrow": "Would you like to teach?",
+    "title": "Share what you know",
+    "description": "Show your skills and experience, and take the next step towards connecting with learners who need your help.",
+    "button": "Register as a tutor",
+    "guardianTitle": "Are you a parent or guardian?",
+    "guardianText": "Start looking for a tutor who suits your child's needs.",
+    "guardianButton": "Find a tutor",
+    "guardianPostButton": "Post a tuition"
+  },
+  "footer": {
+    "tagline": "Your needs, the right tutor.",
+    "platform": "Platform",
+    "findTutors": "Find tutors",
+    "postTuition": "Post a tuition",
+    "howItWorks": "How it works",
+    "support": "Support",
+    "contact": "Contact",
+    "contactText": "Contact details will be added before launch.",
+    "location": "Tangail, Bangladesh",
+    "copyright": "All rights reserved.",
+    "disclaimer": "Tutor verification and booking features will be introduced in phases."
+  },
+  "account": {
+    "title": "Account access is being prepared",
+    "description": "Secure login and registration will be introduced in a later development phase. You can explore the platform in the meantime.",
+    "backHome": "Back to home",
+    "loginTitle": "Log in to your account",
+    "registerTitle": "Join Teacher Khuji"
+  },
+  "feedback": {
+    "searchComingSoon": "Tutor discovery is being prepared. Verified profiles will appear here soon."
+  },
+  "tutorResults": {
+    "pageTitle": "Tutor search | Teacher Khuji",
+    "backHome": "Back to home",
+    "eyebrow": "Tutor discovery",
+    "title": "Your tutor search",
+    "description": "Here is the search information you selected. We will show tutor profiles only after they have been reviewed and published.",
+    "filtersTitle": "Your selected filters",
+    "subjectLabel": "Subject",
+    "classLabel": "Class",
+    "areaLabel": "Area",
+    "emptyTitle": "Tutor profiles are being prepared",
+    "emptyDescription": "There are no published tutor profiles to show yet. We are preparing the verification and onboarding process for tutors in Tangail. Please check back soon.",
+    "changeSearch": "Change search",
+    "becomeTutor": "Register as a tutor",
+    "location": "Tangail, Bangladesh",
+    "honestNotice": "Only published profiles will appear here",
+    "footerNote": "Teacher Khuji is preparing its first verified tutor listings."
+  }
+}

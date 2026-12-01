@@ -1,0 +1,22 @@
+TEACHER KHUJI — FRONTEND UPDATE v0.2
+
+Apply this update to your existing project folder:
+C:\projects\teacher-khuji
+
+1. Stop the development server with Ctrl+C.
+2. Extract this ZIP directly into C:\projects\teacher-khuji.
+3. Allow Windows to overwrite the listed source files.
+4. Do NOT delete or replace package.json or package-lock.json. This update intentionally leaves them untouched so your PostCSS security fix is preserved.
+5. No new npm packages are required.
+6. Run:
+   npm run typecheck
+   npm run build
+   npm run dev
+
+Test these routes:
+- http://localhost:3000/bn
+- http://localhost:3000/en
+- http://localhost:3000/bn/tutors?subject=math&classLevel=secondary&area=santosh
+- http://localhost:3000/en/tutors?subject=physics&classLevel=higherSecondary&area=kagmari
+
+This update makes homepage tutor search submit real URL filters and adds a bilingual results page. The results page intentionally shows an honest empty state because tutor records and the backend are not connected yet.
