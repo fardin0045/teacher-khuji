@@ -1,0 +1,21 @@
+TEACHER KHUJI — UPDATE v0.3 (GUARDIAN PORTAL)
+
+1. Stop the development server with Ctrl+C.
+2. Extract this ZIP directly into C:\projects\teacher-khuji.
+3. Allow the included source files to be overwritten.
+4. Do NOT replace package.json, package-lock.json, .env files, node_modules or .next.
+5. No new packages are required.
+
+Then run:
+  npm run typecheck
+  npm run build
+  npm audit
+  npm run dev
+
+Important:
+- This is a frontend milestone. The backend, database, OTP and real account creation are not connected.
+- Guardian registration and tuition posting are clearly marked as previews and do not submit data to a server.
+- A tuition form draft is kept in the current browser tab's sessionStorage so language switching does not discard it.
+- Empty states are intentional. No fake tutors, reviews, bookings or dashboard statistics are shown.
+
+See docs/phase-3-guardian-portal.md for details and routes.

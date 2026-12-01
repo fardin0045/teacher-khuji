@@ -7,9 +7,9 @@ import { BrandLogo } from '@/components/brand-logo';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 
 const navigation = [
-  { key: 'home', href: '/#home' },
-  { key: 'findTutors', href: '/#find-tutors' },
-  { key: 'postTuition', href: '/#guardian' },
+  { key: 'home', href: '/' },
+  { key: 'findTutors', href: '/tutors' },
+  { key: 'postTuition', href: '/guardian/tuition/new' },
   { key: 'howItWorks', href: '/#how-it-works' },
   { key: 'about', href: '/#about' },
 ] as const;
@@ -26,8 +26,7 @@ export function SiteHeader() {
     setMobileOpen(false);
     const nextLocale = locale === 'bn' ? 'en' : 'bn';
     startTransition(() => {
-      const currentQuery =
-        typeof window === 'undefined' ? '' : window.location.search;
+      const currentQuery = typeof window === 'undefined' ? '' : window.location.search;
       router.replace(`${pathname}${currentQuery}`, { locale: nextLocale });
     });
   };
@@ -37,27 +36,23 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-brand-950/[0.07] bg-white/95 backdrop-blur-xl">
       <div className="page-shell flex h-[76px] items-center justify-between gap-5">
-        <Link
-          href="/#home"
-          aria-label={t('homeAria')}
-          onClick={closeMenu}
-          className="shrink-0"
-        >
+        <Link href="/#home" aria-label={t('homeAria')} onClick={closeMenu} className="shrink-0">
           <BrandLogo />
         </Link>
 
-        <nav
-          aria-label={t('mainNavigation')}
-          className="hidden items-center gap-7 xl:flex"
-        >
+        <nav aria-label={t('mainNavigation')} className="hidden items-center gap-7 xl:flex">
           {navigation.map((item) => (
-            <Link key={item.key} href={item.href} className="nav-link">
+            <Link
+              key={item.key}
+              href={item.href}
+              className="nav-link"
+            >
               {t(item.key)}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2 md:flex">
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
           <button
             type="button"
             onClick={switchLanguage}
@@ -90,46 +85,22 @@ export function SiteHeader() {
       </div>
 
       {mobileOpen && (
-        <div
-          id="mobile-navigation"
-          className="border-t border-brand-950/10 bg-white px-4 pb-5 pt-3 shadow-soft xl:hidden"
-        >
-          <nav
-            aria-label={t('mobileNavigation')}
-            className="mx-auto flex max-w-7xl flex-col"
-          >
+        <div id="mobile-navigation" className="border-t border-brand-950/10 bg-white px-4 pb-5 pt-3 shadow-soft xl:hidden">
+          <nav aria-label={t('mobileNavigation')} className="mx-auto flex max-w-7xl flex-col">
             {navigation.map((item) => (
-              <Link
-                key={item.key}
-                href={item.href}
-                onClick={closeMenu}
-                className="mobile-nav-link"
-              >
+              <Link key={item.key} href={item.href} onClick={closeMenu} className="mobile-nav-link">
                 {t(item.key)}
               </Link>
             ))}
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={switchLanguage}
-                disabled={isPending}
-                className="button-secondary"
-              >
+              <button type="button" onClick={switchLanguage} disabled={isPending} className="button-secondary">
                 <Globe2 size={17} />
                 {locale === 'bn' ? 'English' : 'বাংলা'}
               </button>
-              <Link
-                href="/login"
-                onClick={closeMenu}
-                className="button-secondary"
-              >
+              <Link href="/login" onClick={closeMenu} className="button-secondary">
                 {t('login')}
               </Link>
-              <Link
-                href="/register"
-                onClick={closeMenu}
-                className="button-primary col-span-2"
-              >
+              <Link href="/register" onClick={closeMenu} className="button-primary col-span-2">
                 {t('register')}
                 <ArrowRight size={17} />
               </Link>

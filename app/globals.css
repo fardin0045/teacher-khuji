@@ -243,3 +243,53 @@ html[lang='bn'] .section-eyebrow {
   letter-spacing: 0;
   text-transform: none;
 }
+
+@layer components {
+  .dashboard-nav-link {
+    @apply flex min-h-12 items-center gap-3 rounded-xl px-3.5 text-sm font-bold text-slate-600 transition hover:bg-brand-50 hover:text-brand-900;
+  }
+
+  .dashboard-nav-link-active {
+    @apply bg-brand-50 text-brand-900 shadow-sm;
+  }
+
+  .mobile-dashboard-link {
+    @apply inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-600 shadow-sm transition hover:border-brand-200 hover:text-brand-800 sm:text-sm;
+  }
+
+  .mobile-dashboard-link-active {
+    @apply border-brand-300 bg-brand-50 text-brand-900;
+  }
+
+  .form-label {
+    @apply mb-2 block text-sm font-extrabold leading-6 text-brand-950;
+  }
+
+  .form-control {
+    @apply min-h-[50px] w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base leading-6 text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100;
+  }
+
+  textarea.form-control {
+    @apply min-h-28;
+  }
+}
+
+html[lang='bn'] .form-control,
+html[lang='bn'] .form-label,
+html[lang='bn'] .dashboard-nav-link,
+html[lang='bn'] .mobile-dashboard-link {
+  letter-spacing: 0;
+  line-height: 1.75;
+}
+
+@media (max-width: 420px) {
+  .page-shell {
+    @apply px-4;
+  }
+
+  .button-primary,
+  .button-secondary,
+  .button-gold {
+    @apply text-sm;
+  }
+}

@@ -33,7 +33,7 @@ export function TutorSearch() {
             </span>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto]">
+          <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
             <label htmlFor="subject" className="search-field">
               <span className="flex items-center gap-2 text-sm font-bold text-brand-800">
                 <BookOpen size={17} strokeWidth={2.1} />
