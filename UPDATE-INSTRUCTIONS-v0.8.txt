@@ -1,0 +1,39 @@
+TEACHER KHUJI — UPDATE v0.8
+Backend foundation: Express + TypeScript + Prisma + PostgreSQL
+
+APPLY
+1. Stop the Next.js dev server with Ctrl+C.
+2. Extract this ZIP into C:\projects\teacher-khuji and allow the included files to merge/overwrite.
+3. Keep your existing package-lock.json, .env, node_modules and .next folders. The ZIP does not include them.
+4. The root package.json is updated only with backend/database scripts. Existing frontend dependencies and the PostCSS override are preserved.
+
+BACKEND SETUP (PowerShell, from project root)
+1. Copy-Item server/.env.example server/.env
+2. Edit server/.env and set DATABASE_URL to your PostgreSQL connection string.
+3. npm run api:install
+4. npm run db:generate
+5. npm run db:migrate
+   When prompted, use migration name: init_teacher_khuji
+6. npm run db:seed
+7. Open a second terminal and run: npm run api:dev
+
+CHECKS
+- npm run typecheck
+- npm run build
+- npm audit
+- npm run api:typecheck
+- npm run api:build
+npm run api:audit
+
+API
+- http://localhost:4000/api/v1/health
+- http://localhost:4000/api/v1/ready
+- http://localhost:4000/api/v1/catalog/subjects?locale=bn
+- http://localhost:4000/api/v1/catalog/areas?locale=en
+- http://localhost:4000/api/v1/catalog/institutions?locale=bn
+
+IMPORTANT
+- This phase has no login, OTP, session, role-protected write routes, file upload or payment integration.
+- Do not add real users or identity documents yet.
+- Keep server/.env private; never send it in chat or commit it to Git.
+- The frontend remains separate and is not yet connected to the API.

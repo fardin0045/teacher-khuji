@@ -293,3 +293,59 @@ html[lang='bn'] .mobile-dashboard-link {
     @apply text-sm;
   }
 }
+
+/* Shared fixed workspace layout for Admin, Guardian and Tutor dashboards. */
+.workspace-layout {
+  @apply mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-5 px-4 pb-10 pt-6 sm:px-6 sm:pt-8 lg:grid-cols-[248px_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-8;
+}
+
+.workspace-sidebar-column {
+  min-height: calc(100vh - 76px);
+}
+
+.workspace-sidebar {
+  position: fixed;
+  top: 76px;
+  bottom: 0;
+  left: max(32px, calc((100vw - 1280px) / 2 + 32px));
+  z-index: 35;
+  display: flex;
+  width: 248px;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid #e6eee8;
+  background: #fff;
+  padding: 24px 12px 20px;
+  scrollbar-gutter: stable;
+}
+
+.workspace-sidebar-heading {
+  padding: 0 12px 20px;
+}
+
+.workspace-sidebar-footer {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.workspace-main {
+  min-width: 0;
+}
+
+.workspace-page-heading {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1023px) {
+  .workspace-layout {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  .workspace-layout {
+    padding-top: 20px;
+  }
+}

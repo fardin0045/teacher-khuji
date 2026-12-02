@@ -1,0 +1,397 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  GUARDIAN
+  TUTOR
+  ADMIN
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
+}
+
+enum TutorVerificationStatus {
+  NOT_SUBMITTED
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum VerificationDocumentType {
+  NATIONAL_ID
+  STUDENT_ID
+  ACADEMIC_CERTIFICATE
+  OTHER
+}
+
+enum VerificationDocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum Curriculum {
+  NATIONAL
+  ENGLISH_VERSION
+  ENGLISH_MEDIUM
+  MADRASAH
+  O_LEVEL
+  A_LEVEL
+  ADMISSION
+  OTHER
+}
+
+enum TeachingMedium {
+  BANGLA
+  ENGLISH
+  BOTH
+}
+
+enum TeachingMode {
+  HOME
+  ONLINE
+  BOTH
+}
+
+enum TutorGenderPreference {
+  ANY
+  MALE
+  FEMALE
+}
+
+enum TuitionRequestStatus {
+  DRAFT
+  OPEN
+  PAUSED
+  FILLED
+  CANCELLED
+}
+
+enum ApplicationStatus {
+  PENDING
+  SHORTLISTED
+  TRIAL_REQUESTED
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+enum TrialBookingStatus {
+  REQUESTED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum NotificationType {
+  SYSTEM
+  VERIFICATION
+  APPLICATION
+  BOOKING
+  TUITION
+  ACCOUNT
+}
+
+model User {
+  id                String       @id @default(uuid()) @db.Uuid
+  fullName          String       @db.VarChar(120)
+  phone             String       @unique @db.VarChar(20)
+  email             String?      @unique @db.VarChar(191)
+  passwordHash      String?
+  role              UserRole
+  status            UserStatus   @default(PENDING)
+  locale            String       @default("bn") @db.VarChar(5)
+  phoneVerifiedAt   DateTime?    @db.Timestamptz(6)
+  createdAt         DateTime     @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime     @updatedAt @db.Timestamptz(6)
+
+  guardianProfile       GuardianProfile?
+  tutorProfile          TutorProfile?
+  verificationDocuments VerificationDocument[] @relation("DocumentOwner")
+  reviewedDocuments     VerificationDocument[] @relation("DocumentReviewer")
+  notifications         Notification[]
+  auditEvents           AuditLog[]              @relation("AuditActor")
+
+  @@index([role, status])
+  @@index([createdAt])
+}
+
+model GuardianProfile {
+  id                    String   @id @default(uuid()) @db.Uuid
+  userId                String   @unique @db.Uuid
+  preferredContactNote  String?  @db.VarChar(300)
+  createdAt             DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt             DateTime @updatedAt @db.Timestamptz(6)
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tuitionRequests TuitionRequest[]
+}
+
+model TutorProfile {
+  id                       String                   @id @default(uuid()) @db.Uuid
+  userId                   String                   @unique @db.Uuid
+  headline                 String?                  @db.VarChar(160)
+  bio                      String?                  @db.VarChar(2000)
+  gender                   Gender?
+  profilePhotoKey          String?                  @db.VarChar(500)
+  introVideoUrl            String?                  @db.VarChar(500)
+  teachingExperienceYears  Int                      @default(0)
+  expectedSalaryMin        Int?
+  expectedSalaryMax        Int?
+  verificationStatus       TutorVerificationStatus  @default(NOT_SUBMITTED)
+  isProfilePublished       Boolean                  @default(false)
+  publishedAt              DateTime?                @db.Timestamptz(6)
+  createdAt                DateTime                 @default(now()) @db.Timestamptz(6)
+  updatedAt                DateTime                 @updatedAt @db.Timestamptz(6)
+
+  user                User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  academicCredentials AcademicCredential[]
+  subjects            TutorSubject[]
+  areas               TutorArea[]
+  applications        Application[]
+
+  @@index([verificationStatus, isProfilePublished])
+  @@index([expectedSalaryMin, expectedSalaryMax])
+}
+
+model Institution {
+  id        String   @id @default(uuid()) @db.Uuid
+  slug      String   @unique @db.VarChar(100)
+  nameBn    String   @db.VarChar(191)
+  nameEn    String   @db.VarChar(191)
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  credentials AcademicCredential[]
+
+  @@index([isActive, sortOrder])
+}
+
+model AcademicCredential {
+  id                String   @id @default(uuid()) @db.Uuid
+  tutorProfileId    String   @db.Uuid
+  institutionId     String?  @db.Uuid
+  qualification     String   @db.VarChar(120)
+  institutionName   String   @db.VarChar(191)
+  department        String?  @db.VarChar(120)
+  graduationYear    Int?
+  resultLabel       String?  @db.VarChar(60)
+  createdAt         DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @db.Timestamptz(6)
+
+  tutorProfile TutorProfile @relation(fields: [tutorProfileId], references: [id], onDelete: Cascade)
+  institution  Institution? @relation(fields: [institutionId], references: [id], onDelete: SetNull)
+
+  @@index([tutorProfileId])
+  @@index([institutionId])
+}
+
+model Subject {
+  id        String   @id @default(uuid()) @db.Uuid
+  slug      String   @unique @db.VarChar(80)
+  nameBn    String   @db.VarChar(100)
+  nameEn    String   @db.VarChar(100)
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  tutorSubjects   TutorSubject[]
+  tuitionSubjects TuitionRequestSubject[]
+
+  @@index([isActive, sortOrder])
+}
+
+model Area {
+  id        String   @id @default(uuid()) @db.Uuid
+  slug      String   @unique @db.VarChar(100)
+  nameBn    String   @db.VarChar(120)
+  nameEn    String   @db.VarChar(120)
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  tutorAreas     TutorArea[]
+  tuitionRequests TuitionRequest[]
+
+  @@index([isActive, sortOrder])
+}
+
+model TutorSubject {
+  id             String   @id @default(uuid()) @db.Uuid
+  tutorProfileId String   @db.Uuid
+  subjectId      String   @db.Uuid
+  classLevels    String[] @default([])
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+
+  tutorProfile TutorProfile @relation(fields: [tutorProfileId], references: [id], onDelete: Cascade)
+  subject      Subject      @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+
+  @@unique([tutorProfileId, subjectId])
+  @@index([subjectId])
+}
+
+model TutorArea {
+  id             String   @id @default(uuid()) @db.Uuid
+  tutorProfileId String   @db.Uuid
+  areaId         String   @db.Uuid
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+
+  tutorProfile TutorProfile @relation(fields: [tutorProfileId], references: [id], onDelete: Cascade)
+  area         Area         @relation(fields: [areaId], references: [id], onDelete: Restrict)
+
+  @@unique([tutorProfileId, areaId])
+  @@index([areaId])
+}
+
+model VerificationDocument {
+  id                String                     @id @default(uuid()) @db.Uuid
+  userId            String                     @db.Uuid
+  type              VerificationDocumentType
+  storageKey        String                     @db.VarChar(500)
+  originalFileName  String                     @db.VarChar(191)
+  mimeType          String                     @db.VarChar(100)
+  sizeBytes         Int
+  checksumSha256    String?                    @db.VarChar(64)
+  status            VerificationDocumentStatus @default(PENDING)
+  rejectionReason   String?                    @db.VarChar(500)
+  reviewedById      String?                    @db.Uuid
+  submittedAt       DateTime                   @default(now()) @db.Timestamptz(6)
+  reviewedAt        DateTime?                  @db.Timestamptz(6)
+  createdAt         DateTime                   @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime                   @updatedAt @db.Timestamptz(6)
+
+  user       User  @relation("DocumentOwner", fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy User? @relation("DocumentReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([userId, status])
+  @@index([status, submittedAt])
+}
+
+model TuitionRequest {
+  id                    String                @id @default(uuid()) @db.Uuid
+  guardianProfileId     String                @db.Uuid
+  title                 String                @db.VarChar(160)
+  description           String?               @db.VarChar(2000)
+  classLevel            String                @db.VarChar(40)
+  curriculum            Curriculum            @default(NATIONAL)
+  medium                TeachingMedium        @default(BANGLA)
+  areaId                String                @db.Uuid
+  privateLocationNotes  String?               @db.VarChar(500)
+  daysPerWeek           Int                   @default(3)
+  preferredMode         TeachingMode          @default(HOME)
+  preferredTutorGender  TutorGenderPreference @default(ANY)
+  budgetMin             Int?
+  budgetMax             Int?
+  status                TuitionRequestStatus  @default(DRAFT)
+  publishedAt           DateTime?             @db.Timestamptz(6)
+  createdAt             DateTime              @default(now()) @db.Timestamptz(6)
+  updatedAt             DateTime              @updatedAt @db.Timestamptz(6)
+
+  guardian GuardianProfile        @relation(fields: [guardianProfileId], references: [id], onDelete: Cascade)
+  area     Area                   @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  subjects TuitionRequestSubject[]
+  applications Application[]
+
+  @@index([status, areaId, createdAt])
+  @@index([guardianProfileId, createdAt])
+  @@index([classLevel, curriculum, medium])
+}
+
+model TuitionRequestSubject {
+  id               String @id @default(uuid()) @db.Uuid
+  tuitionRequestId String @db.Uuid
+  subjectId        String @db.Uuid
+
+  tuitionRequest TuitionRequest @relation(fields: [tuitionRequestId], references: [id], onDelete: Cascade)
+  subject        Subject        @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+
+  @@unique([tuitionRequestId, subjectId])
+  @@index([subjectId])
+}
+
+model Application {
+  id               String            @id @default(uuid()) @db.Uuid
+  tuitionRequestId String            @db.Uuid
+  tutorProfileId   String            @db.Uuid
+  coverMessage     String?           @db.VarChar(1500)
+  proposedMonthlyFee Int?
+  status           ApplicationStatus @default(PENDING)
+  createdAt        DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @db.Timestamptz(6)
+
+  tuitionRequest TuitionRequest @relation(fields: [tuitionRequestId], references: [id], onDelete: Cascade)
+  tutorProfile  TutorProfile   @relation(fields: [tutorProfileId], references: [id], onDelete: Cascade)
+  trialBooking  TrialBooking?
+
+  @@unique([tuitionRequestId, tutorProfileId])
+  @@index([tutorProfileId, status, createdAt])
+  @@index([tuitionRequestId, status, createdAt])
+}
+
+model TrialBooking {
+  id            String            @id @default(uuid()) @db.Uuid
+  applicationId String            @unique @db.Uuid
+  scheduledAt   DateTime          @db.Timestamptz(6)
+  status        TrialBookingStatus @default(REQUESTED)
+  mode          TeachingMode      @default(HOME)
+  privateNotes  String?           @db.VarChar(500)
+  createdAt     DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime          @updatedAt @db.Timestamptz(6)
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([scheduledAt, status])
+}
+
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @db.Uuid
+  type      NotificationType @default(SYSTEM)
+  titleBn   String           @db.VarChar(160)
+  titleEn   String           @db.VarChar(160)
+  bodyBn    String           @db.VarChar(500)
+  bodyEn    String           @db.VarChar(500)
+  readAt    DateTime?        @db.Timestamptz(6)
+  createdAt DateTime         @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String   @db.VarChar(100)
+  entityType String   @db.VarChar(100)
+  entityId   String?  @db.VarChar(100)
+  metadata   Json?
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+}

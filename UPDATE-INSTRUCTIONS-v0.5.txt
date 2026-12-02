@@ -1,0 +1,41 @@
+TEACHER KHUJI — UPDATE v0.5
+
+This is a source-only patch based on the v0.4 project you tested successfully.
+It adds the Admin Portal frontend preview and removes the three ESLint warnings
+reported by your v0.4 production build.
+
+APPLY:
+1. Stop the development server with Ctrl + C.
+2. Extract this ZIP directly into C:\projects\teacher-khuji.
+3. Allow included source files to overwrite existing files.
+4. Keep your package.json, package-lock.json, .env, .env.local, node_modules
+   and .next unchanged. This update adds no dependencies.
+
+VERIFY:
+npm run typecheck
+npm run build
+npm audit
+npm run dev
+
+TEST ADMIN ROUTES:
+/bn/admin
+/en/admin
+/bn/admin/verifications
+/bn/admin/users
+/bn/admin/tuition-requests
+/bn/admin/payments
+/bn/admin/complaints
+/bn/admin/reports
+/bn/admin/settings
+
+TEST RESPONSIVENESS:
+- Desktop: 1440px and 1280px
+- Tablet: 768px
+- Mobile: 390px and 360px
+- Check the right-side mobile drawer, search/filter controls, record cards and detail dialog.
+
+IMPORTANT:
+The Admin Portal is a frontend-only preview. All names, IDs, counts, dates,
+statuses and payment entries are illustrative sample data. No real accounts,
+documents or payments are connected. Admin routes are not authenticated or
+role-protected yet. Do not deploy this preview publicly or add real user data.

@@ -1,0 +1,43 @@
+TEACHER KHUJI — UPDATE v0.6
+Fixed dashboard sidebar layout (Admin, Guardian and Tutor)
+
+BASELINE
+Apply this patch to your existing Teacher Khuji v0.5 project.
+
+WHAT CHANGED
+- Introduced a shared workspace header for Admin, Guardian and Tutor dashboards.
+- Replaced the floating desktop sidebar card with a fixed, full-height sidebar attached directly below the top navbar.
+- Moved each workspace label into the sidebar heading.
+- Kept the active page title and description in the main content area.
+- Applied the same desktop layout to all Admin, Guardian and Tutor dashboard pages.
+- Kept the right-side mobile drawer for tablet and mobile layouts.
+- Added the bilingual View website label.
+- No dependency or package changes are required.
+
+HOW TO APPLY
+1. Stop the development server (Ctrl + C).
+2. Extract this ZIP into C:\projects\teacher-khuji.
+3. Allow the included source files to overwrite existing files.
+4. Do NOT replace package.json, package-lock.json, .env, node_modules or .next.
+5. Run:
+
+   npm run typecheck
+   npm run build
+   npm audit
+   npm run dev
+
+DESKTOP CHECK
+At widths of 1024px and above:
+- The sidebar stays fixed while the main content scrolls.
+- The sidebar begins immediately below the 76px top navbar.
+- The workspace label appears at the top of the sidebar.
+- The current page title and description appear in the main content column.
+
+MOBILE / TABLET CHECK
+Below 1024px:
+- The fixed sidebar is hidden.
+- The workspace navigation is available from the right-side slide-out drawer.
+- The drawer occupies about 70% of the viewport width (maximum 420px).
+
+NOTE
+This is a frontend layout update. It does not add authentication, server-side permissions or database connectivity.

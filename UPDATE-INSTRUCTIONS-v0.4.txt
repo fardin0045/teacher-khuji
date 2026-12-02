@@ -1,0 +1,39 @@
+TEACHER KHUJI — UPDATE v0.4
+
+This update is based on your uploaded v0.3 project.
+
+APPLY:
+1. Stop the development server with Ctrl + C.
+2. Extract this ZIP directly into C:\projects\teacher-khuji.
+3. Allow the included source files to overwrite existing files.
+4. Do NOT overwrite package.json, package-lock.json, .env, .env.local, node_modules or .next.
+5. No new packages are required.
+
+VERIFY:
+npm run typecheck
+npm run build
+npm audit
+npm run dev
+
+TEST THESE ROUTES:
+ /bn/tutor
+ /en/tutor
+ /bn/tutor/register
+ /en/tutor/register
+ /bn/tutor/opportunities
+ /bn/tutor/applications
+ /bn/tutor/schedule
+ /bn/tutor/profile
+ /bn/tutor/verification
+ /bn/tutors
+ /en/tutors
+
+MOBILE MENU:
+- Open the menu from the header.
+- It should slide in from the right.
+- It should use about 70% of the screen width, capped at 420px.
+- Tap the dark backdrop or close icon to dismiss it.
+- Press Escape to dismiss it.
+- The background page should not scroll while the drawer is open.
+
+The Tutor registration is currently a frontend preview only. No account or application is created. Do not enter or upload NID/student-ID details in this preview.

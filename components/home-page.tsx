@@ -218,7 +218,7 @@ export function HomePage() {
                 <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{cta('title')}</h2>
                 <p className="mt-3 max-w-xl text-sm leading-7 text-white/75 sm:text-base">{cta('description')}</p>
               </div>
-              <Link href="/register" className="button-gold min-h-[56px] justify-center px-6">
+              <Link href="/tutor/register" className="button-gold min-h-[56px] justify-center px-6">
                 <GraduationCap size={20} />
                 {cta('button')}
                 <ArrowRight size={18} />

@@ -1,0 +1,38 @@
+{
+  "name": "teacher-khuji-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Express API and Prisma data layer for Teacher Khuji",
+  "main": "dist/src/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "prisma generate --schema prisma/schema.prisma && tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "db:generate": "prisma generate --schema prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema prisma/schema.prisma",
+    "db:deploy": "prisma migrate deploy --schema prisma/schema.prisma",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:studio": "prisma studio --schema prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "cors": "2.8.5",
+    "dotenv": "16.4.7",
+    "express": "5.1.0",
+    "express-rate-limit": "7.5.0",
+    "helmet": "8.0.0",
+    "pino": "9.6.0",
+    "pino-http": "10.4.0",
+    "teacher-khuji": "file:..",
+    "zod": "3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "2.8.17",
+    "@types/express": "5.0.0",
+    "@types/node": "22.10.2",
+    "prisma": "6.19.0",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2"
+  }
+}

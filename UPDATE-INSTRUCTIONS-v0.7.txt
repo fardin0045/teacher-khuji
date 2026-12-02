@@ -1,0 +1,37 @@
+TEACHER KHUJI — UPDATE v0.7
+Registration experience redesign
+
+Apply this patch to the existing Teacher Khuji project after v0.6.
+
+1. Stop the development server with Ctrl+C.
+2. Extract this ZIP into C:\projects\teacher-khuji.
+3. Allow files to overwrite when prompted.
+4. Do NOT replace package.json, package-lock.json, .env, node_modules, or .next.
+5. No new npm packages are required.
+
+Updated areas:
+- Account type selection page
+- Guardian registration page and preview
+- Tutor registration page and wizard
+- Bangla and English translations
+
+Checks performed in the patch workspace:
+- JSON files parse successfully.
+- Bangla and English translation keys match.
+- Updated TSX files pass TypeScript transpilation/syntax parsing.
+
+Run locally:
+  npm run typecheck
+  npm run build
+  npm audit
+  npm run dev
+
+Test routes:
+  /bn/register
+  /en/register
+  /bn/guardian/register
+  /en/guardian/register
+  /bn/tutor/register
+  /en/tutor/register
+
+The tutor profile photo is compressed and previewed in the browser only. No server upload or account creation is connected yet.
